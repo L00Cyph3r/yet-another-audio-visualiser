@@ -33,6 +33,8 @@ pub struct SettingsPatch {
     pub gain: Option<f32>,
     pub smoothing: Option<f32>,
     pub frequency_resolution: Option<f32>,
+    pub frequency_start: Option<f32>,
+    pub frequency_end: Option<f32>,
     pub band_gap: Option<f32>,
     pub background_color: Option<egui::Color32>,
     pub visualiser_settings: Option<VisualiserSettingsPatch>,

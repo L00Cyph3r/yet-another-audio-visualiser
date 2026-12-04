@@ -5,8 +5,6 @@ use std::sync::Arc;
 
 use crate::profiling::{profile_function, profile_scope};
 
-const MIN_FREQ: f32 = 20.0;
-const MAX_FREQ: f32 = 20_000.0;
 pub const DEFAULT_FFT_SIZE: usize = 1024;
 const NUM_BANDS: usize = 48;
 
@@ -41,6 +39,8 @@ pub struct SpectrumAnalyzerSettings {
     pub fft_size: usize,
     pub sample_rate: u32,
     pub smoothing: f32,
+    pub frequency_start: f32,
+    pub frequency_end: f32,
 }
 
 impl Default for SpectrumAnalyzerSettings {
@@ -50,6 +50,8 @@ impl Default for SpectrumAnalyzerSettings {
             smoothing: 0.5,
             fft_size: DEFAULT_FFT_SIZE,
             sample_rate: 44100,
+            frequency_start: 20.0,
+            frequency_end: 20_000.0,
         }
     }
 }
@@ -63,6 +65,8 @@ pub struct SpectrumAnalyzer {
     fft_size: usize,
     bands_size: usize,
     smoothing: f32,
+    frequency_start: f32,
+    frequency_end: f32,
 }
 impl Debug for SpectrumAnalyzer {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
@@ -91,6 +95,8 @@ impl SpectrumAnalyzer {
             fft_size: settings.fft_size,
             bands_size: settings.bands,
             smoothing: settings.smoothing,
+            frequency_start: settings.frequency_start,
+            frequency_end: settings.frequency_end,
         }
     }
 
@@ -139,8 +145,8 @@ impl SpectrumAnalyzer {
             let t0 = band_index as f32 / self.bands_size as f32;
             let t1 = (band_index + 1) as f32 / self.bands_size as f32;
 
-            let min_frequency = MIN_FREQ * (MAX_FREQ / MIN_FREQ).powf(t0);
-            let max_frequency = MIN_FREQ * (MAX_FREQ / MIN_FREQ).powf(t1);
+            let min_frequency = self.frequency_start * (self.frequency_end / self.frequency_start).powf(t0);
+            let max_frequency = self.frequency_start * (self.frequency_end / self.frequency_start).powf(t1);
 
             let start_bin = (min_frequency / bin_width).floor() as usize;
             let end_bin = (max_frequency / bin_width).ceil() as usize;

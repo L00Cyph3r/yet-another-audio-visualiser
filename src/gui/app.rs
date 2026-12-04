@@ -257,6 +257,18 @@ impl GuiApp {
             }
             updated.frequency_resolution = frequency_resolution;
         }
+        if let Some(frequency_start) = patch.frequency_start {
+            if frequency_start != updated.frequency_start {
+                self.restart_analysis = true;
+            }
+            updated.frequency_start = frequency_start;
+        }
+        if let Some(frequency_end) = patch.frequency_end {
+            if frequency_end != updated.frequency_end {
+                self.restart_analysis = true;
+            }
+            updated.frequency_end = frequency_end;
+        }
         if let Some(background_color) = patch.background_color {
             updated.background_color = background_color;
         }
@@ -474,6 +486,35 @@ impl GuiApp {
                             .on_hover_text("The effective time window of the analysis");
                         ui.end_row();
 
+
+                        ui.label("Frequency start").on_hover_text("The lower end of the frequencies to map to");
+                        if ui
+                            .add(
+                                egui::Slider::new(&mut settings.frequency_start, 1.0..=settings.frequency_end)
+                                    .logarithmic(true)
+                                    .step_by(1.0)
+                                    .suffix(" Hz"),
+                            )
+                            .changed()
+                        {
+                            self.restart_analysis = true;
+                        }
+                        ui.end_row();
+
+                        ui.label("Frequency end").on_hover_text("The higher end of the frequencies to map to");
+                        if ui
+                            .add(
+                                egui::Slider::new(&mut settings.frequency_end, settings.frequency_start..=20_000.0)
+                                    .logarithmic(true)
+                                    .step_by(1.0)
+                                    .suffix(" Hz"),
+                            )
+                            .changed()
+                        {
+                            self.restart_analysis = true;
+                        }
+                        ui.end_row();
+
                         ui.label("Background colour");
                         ui.color_edit_button_srgba(&mut settings.background_color);
                         ui.end_row();
@@ -575,6 +616,8 @@ impl eframe::App for GuiApp {
                         self.visualisation.frequency_resolution,
                     ),
                     bands: self.visualisation.bands(),
+                    frequency_start: self.visualisation.frequency_start,
+                    frequency_end: self.visualisation.frequency_end,
                     ..SpectrumAnalyzerSettings::default()
                 }));
                 self.restart_analysis = true;
@@ -600,6 +643,8 @@ impl eframe::App for GuiApp {
                     ),
                     bands: self.visualisation.bands(),
                     smoothing: self.visualisation.smoothing,
+                    frequency_start: self.visualisation.frequency_start,
+                    frequency_end: self.visualisation.frequency_end,
                     ..SpectrumAnalyzerSettings::default()
                 });
                 self.analyzer = Some(analyzer);

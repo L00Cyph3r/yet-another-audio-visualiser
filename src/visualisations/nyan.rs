@@ -463,8 +463,8 @@ impl Visualisation for Nyan {
         // Six parallel, coloured lines, stacked around the vertical centre. Each line is
         // displaced by its part of the spectrum: the top half moves up and the bottom half
         // moves down, away from the centre.
-        let pitch = own.line_width + own.line_gap;
-        let amplitude = own.line_width * settings.gain * own.amplitude_factor;
+        let pitch = own.line_gap;
+        let amplitude = own.line_gap * settings.gain * own.amplitude_factor;
         let top_line_y = origin.y - pitch * (RAINBOW_BANDS - 1) as f32 / 2.0;
 
         // Draw from the bottom up so the top lines end up in front.

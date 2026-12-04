@@ -45,6 +45,8 @@ pub struct VisualisationSettings {
     pub band_gap: f32,
     pub background_color: egui::Color32,
     pub visualiser_settings: VisualiserSettings,
+    pub frequency_start: f32,
+    pub frequency_end: f32,
 }
 
 impl Default for VisualisationSettings {
@@ -58,6 +60,8 @@ impl Default for VisualisationSettings {
             band_gap: 0.0,
             background_color: egui::Color32::BLACK,
             visualiser_settings: VisualiserSettings::default(),
+            frequency_start: 20.0,
+            frequency_end: 20_000.0,
         }
     }
 }
@@ -75,6 +79,8 @@ impl PartialEq for VisualisationSettings {
             && self.band_gap == other.band_gap
             && self.background_color == other.background_color
             && self.visualiser_settings == other.visualiser_settings
+            && self.frequency_start == other.frequency_start
+            && self.frequency_end == other.frequency_end
     }
 }
 
@@ -86,6 +92,8 @@ impl VisualisationSettings {
         self.smoothing = self.smoothing.clamp(0.0, 1.0);
         self.frequency_resolution = self.frequency_resolution.clamp(1.0, 100.0);
         self.band_gap = self.band_gap.clamp(0.0, 256.0);
+        self.frequency_start = self.frequency_start.clamp(0.0, self.frequency_end);
+        self.frequency_end = self.frequency_end.clamp(self.frequency_start, 99_999.99);
         self.visualiser_settings.sanitize();
     }
 
