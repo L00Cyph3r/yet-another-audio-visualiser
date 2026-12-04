@@ -625,7 +625,7 @@ fn sprite(ctx: &egui::Context, path: Option<&str>) -> Option<Sprite> {
 
     let sprite = match source {
         SpriteSource::Static(image) => {
-            let size = image.size;
+            let size = image.resolution();
             let texture = ctx.load_texture("nyan-cat", image, TextureOptions::NEAREST);
             Sprite::Static { texture, size }
         }
@@ -924,10 +924,10 @@ mod tests {
     #[test]
     fn sprite_is_reduced_to_its_pixel_art_size() {
         let image = embedded_sprite_image().expect("sprite should decode");
-        assert_eq!(image.size, [32, 20]);
+        assert_eq!(image.resolution(), [32, 20]);
         // The image is opaque in the middle and transparent in the corners.
-        assert_eq!(image.pixels[10 * 32 + 16].a(), 255);
-        assert_eq!(image.pixels[0].a(), 0);
+        assert_eq!(image.pixels()[10 * 32 + 16].a(), 255);
+        assert_eq!(image.pixels()[0].a(), 0);
     }
 
     #[test]
@@ -1031,8 +1031,8 @@ mod tests {
         assert_eq!(size, [2, 1]);
         assert_eq!(frames.len(), 2);
         assert_eq!(delays, vec![0.1, 0.2]);
-        assert_eq!(frames[0].size, [2, 1]);
-        assert_eq!(frames[1].size, [2, 1]);
+        assert_eq!(frames[0].resolution(), [2, 1]);
+        assert_eq!(frames[1].resolution(), [2, 1]);
     }
 
     #[test]

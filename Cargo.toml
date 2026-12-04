@@ -1,6 +1,6 @@
 [package]
 name = "yet-another-audio-visualiser"
-version = "0.3.0"
+version = "0.3.3"
 edition = "2024"
 authors = ["L00_Cyph3r <yet-another-audio-visualiser@loo.sh>"]
 description = "A yet another audio visualiser with GUI and HTTP controls"
@@ -15,8 +15,8 @@ profiling = ["dep:puffin", "dep:puffin_http", "dep:puffin_egui"]
 
 [dependencies]
 anyhow = { version = "1.0.104" }
-egui = { version = "0.37.0", features = ["persistence", "rayon"] }
-eframe = { version = "0.37.0", features = ["persistence"] }
+egui = { version = "0.38.0", features = ["persistence", "rayon"] }
+eframe = { version = "0.38.0", features = ["persistence"] }
 rustfft = { version = "6.4.1", features = [] }
 log = { version = "0.4.34", features = [] }
 env_logger = "0.11.11"
@@ -29,7 +29,7 @@ serde_json = "1.0"
 dirs = "7.0.0"
 image = { version = "0.25.10", default-features = false, features = ["png"] }
 gif = "0.14"
-rfd = "0.15"
+rfd = "0.18.0"
 sentry = { version = "0.49.5", features = ["logs", "log"] }
 clap = { version = "4.6.7", features = ["derive"] }
 sysinfo = { version = "0.40.1", features = ["system"] }
@@ -61,6 +61,6 @@ debug = true
 
 [target.'cfg(windows)'.dependencies]
 cpal = { version = "0.18.2", features = [] }
-windows-sys = { version = "0.61.2" }
+windows-sys = { version = "0.101.0", features = ["Win32_System_ProcessStatus", "Win32_System_Console"] }
 [target.'cfg(not(windows))'.dependencies]
 cpal = { version = "0.18.2", features = ["pipewire"] }
